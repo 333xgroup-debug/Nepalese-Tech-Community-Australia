@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nepalese Tech Community Australia | NTC AU</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #081833;
+      color: white;
+      padding: 18px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .logo span {
+      color: #ef233c;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #ef233c;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(rgba(8,24,51,0.88), rgba(8,24,51,0.88)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #ef233c;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 32px;
+      color: #e5e7eb;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #ef233c;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #081833;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      opacity: 0.92;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: #081833;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      max-width: 760px;
+      margin: auto;
+      color: #4b5563;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border-top: 4px solid #ef233c;
+    }
+
+    .card h3 {
+      color: #081833;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .card p, .card li {
+      color: #4b5563;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .dark {
+      background: #081833;
+      color: white;
+    }
+
+    .dark .section-title h2,
+    .dark .card h3 {
+      color: white;
+    }
+
+    .dark .section-title p {
+      color: #d1d5db;
+    }
+
+    .dark .card {
+      background: #10264d;
+      border-top: 4px solid #ef233c;
+    }
+
+    .dark .card p,
+    .dark .card li {
+      color: #e5e7eb;
+    }
+
+    .event-box {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      padding: 34px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .event-box h3 {
+      font-size: 28px;
+      color: #081833;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 44px;
+      color: #ef233c;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    form {
+      max-width: 650px;
+      margin: auto;
+      background: white;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 130px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #ef233c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #050f22;
+      color: white;
+      text-align: center;
+      padding: 28px 8%;
+    }
+
+    footer a {
+      color: #ef233c;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .nav-links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .nav-links a {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">NTC <span>AU</span></div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#community">Community</a>
+        <a href="#events">Events</a>
+        <a href="#resources">Resources</a>
+        <a href="#membership">Membership</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Nepalese Tech Community <span>Australia</span></h1>
+      <p>Connecting Nepalese students, graduates, and professionals across Australia’s technology industry through networking, mentorship, events, internships, and career support.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="https://www.facebook.com/groups/nepalesetechcommunityaustralia" target="_blank">Join Facebook Group</a>
+        <a class="btn btn-secondary" href="https://chat.whatsapp.com/GOKQ2Y7KgqjL3RbhNUHq5a" target="_blank">Join Free WhatsApp Group</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>About NTC AU</h2>
+      <p>Nepalese Tech Community Australia is a growing community built to support Nepalese people in Australia who are studying, starting, or growing their careers in technology.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>To help Nepalese students and professionals connect, learn, build skills, and grow in Australia’s tech industry.</p>
+      </div>
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>To become one of the strongest Nepalese technology networks in Australia.</p>
+      </div>
+      <div class="card">
+        <h3>Who Can Join?</h3>
+        <p>Students, graduates, IT professionals, developers, cybersecurity learners, cloud engineers, founders, and anyone interested in technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="community">
+    <div class="section-title">
+      <h2>Join Our Community</h2>
+      <p>Be part of a supportive Nepalese tech network in Australia.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Facebook Group</h3>
+        <p>Join discussions, ask questions, find opportunities, and connect with members.</p><br>
+        <a class="btn btn-primary" href="https://www.facebook.com/groups/nepalesetechcommunityaustralia" target="_blank">Join Group</a>
+      </div>
+      <div class="card">
+        <h3>Free WhatsApp Group</h3>
+        <p>Stay updated with tech activities, events, internships, and important announcements.</p><br>
+        <a class="btn btn-primary" href="https://chat.whatsapp.com/GOKQ2Y7KgqjL3RbhNUHq5a" target="_blank">Join WhatsApp</a>
+      </div>
+      <div class="card">
+        <h3>Future Platforms</h3>
+        <p>LinkedIn, Discord, events platform, member portal, job board, and mentorship system coming soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="section-title">
+      <h2>Events</h2>
+      <p>We aim to host networking meetups, workshops, career sessions, and tech activities across Australia.</p>
+    </div>
+    <div class="event-box">
+      <h3>Upcoming: Sydney Tech Networking Meetup</h3>
+      <p>Meet Nepalese students, graduates, and professionals working or studying in Australia’s technology industry.</p>
+      <br>
+      <p><strong>Activities may include:</strong></p>
+      <p>Networking • Internship discussions • Career guidance • Resume support • Tech talks • Community collaboration</p>
+      <br>
+      <a class="btn btn-primary" href="https://www.facebook.com/groups/nepalesetechcommunityaustralia" target="_blank">Get Event Updates</a>
+    </div>
+  </section>
+
+  <section class="dark" id="resources">
+    <div class="section-title">
+      <h2>Resources</h2>
+      <p>Helpful resources for students and professionals entering Australia’s tech industry.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Internships</h3>
+        <p>Guidance on finding internships, graduate roles, and entry-level IT opportunities.</p>
+      </div>
+      <div class="card">
+        <h3>Resume & Interview</h3>
+        <p>Support with resumes, LinkedIn profiles, interview preparation, and career confidence.</p>
+      </div>
+      <div class="card">
+        <h3>Tech Skills</h3>
+        <p>Cybersecurity, software development, cloud, AI, networking, data, and DevOps learning paths.</p>
+      </div>
+      <div class="card">
+        <h3>Collaboration</h3>
+        <p>Work on projects, join teams, share knowledge, and build your professional portfolio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="membership">
+    <div class="section-title">
+      <h2>Membership</h2>
+      <p>Support the growth of NTC AU and help us build more opportunities for Nepalese tech people in Australia.</p>
+    </div>
+    <div class="event-box">
+      <h3>Community Membership</h3>
+      <div class="price">$10/month</div>
+      <p>Only $10 per month per person.</p>
+      <br>
+      <p>Your contribution can help support events, workshops, mentorship programs, website costs, community activities, and future student support initiatives.</p>
+      <br>
+      <a class="btn btn-primary" href="https://www.facebook.com/groups/nepalesetechcommunityaustralia" target="_blank">Join & Learn More</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>Want to collaborate, sponsor, speak at an event, or help grow the community?</p>
+    </div>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="text" placeholder="Subject" required>
+      <textarea placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 Nepalese Tech Community Australia | NTC AU</p>
+    <p>
+      <a href="https://www.facebook.com/groups/nepalesetechcommunityaustralia" target="_blank">Facebook Group</a> |
+      <a href="https://chat.whatsapp.com/GOKQ2Y7KgqjL3RbhNUHq5a" target="_blank">WhatsApp Group</a>
+    </p>
+  </footer>
+
+</body>
+</html>
